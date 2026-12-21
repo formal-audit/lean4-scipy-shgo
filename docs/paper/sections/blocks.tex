@@ -1,0 +1,71 @@
+\section{Nearly round least squares}\label{sec:blocks}
+Let $d=2b$ and take $b$ diagonal blocks
+\[
+ A_\rho=\begin{pmatrix}1&\rho\\\rho&1\end{pmatrix},\qquad 0\le\rho<1 .
+\]
+We use $L$ for the ideal first-level loss of the whole matrix. The full matrix has condition number $(1+\rho)/(1-\rho)$. In dimension two the loss is zero almost surely for every $\rho$. Repeating the same two-variable problem in independent coordinates changes that conclusion. The algorithm compares the center with the corners of the \emph{whole} cube.
+
+\begin{thm}[Two probability scales and an exact loss]\label{thm:blocks}
+Write $\Phi$ for the standard normal distribution function. Uniformly over $0\le\rho<1$,
+\begin{equation}\label{eq:transition}
+ \PP(L>0)=\Phi\left(\sqrt{2b/3}\,\frac{\rho^2}{1+\rho}\right)
+ -\frac12\left(1-\frac{\rho}{2(1+\rho)}\right)^b+O(b^{-1/2}).
+\end{equation}
+Let $E$ denote the event that the best corner beats the center. If $b\rho\to\infty$, then, in probability,
+\begin{equation}\label{eq:size}
+ \frac{L}{(1-\rho^2)b(\rho/(1+\rho))^3/48}-\ind_E\longrightarrow0 .
+\end{equation}
+An exact finite-sample expression for $L$ is given in \eqref{eq:exact}. In particular for $\rho=b^{-1/8}$, $\PP(L>0)\to1$ and $48L/b^{5/8}\to1$ in probability, while the condition number tends to one.
+\end{thm}
+
+The transitions are easier to see as limiting probabilities.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Coupling regime & Limit of $\PP(L>0)$\\
+\midrule
+$b\rho\to\lambda\in[0,\infty)$ & $(1-\exp(-\lambda/2))/2$\\
+$b\rho\to\infty$, $b^{1/4}\rho\to0$ & $1/2$\\
+$b^{1/4}\rho\to t\in(0,\infty)$ & $\Phi(\sqrt{2/3}\,t^2)$\\
+$b^{1/4}\rho\to\infty$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first scale concerns the chance that at least one coordinate pair favors an incorrect rounding. The second concerns whether the accumulated gains suffice to defeat the center. If the center survives, its box can reach any solution.
+
+\begin{proof}
+Let $r=Z-\operatorname{round}(Z)$. Its coordinates are independent uniform variables on $[-1/2,1/2]$. In each block order the coordinates by absolute value and write $x=2\max|r_i|$, $y=2\min|r_i|$. The pair has density two on $0<y<x<1$, independently of the signs. After reflecting toward the interior from the rounded corner, the off-diagonal entry is $c=\rho$ for matching signs and $c=-\rho$ otherwise.
+
+Relative to the rounded corner the costs of flipping the first, second or both bits change by
+\[
+ 1-x-cy,\qquad 1-y-cx,\qquad (1+c)(2-x-y)
+\]
+respectively. The first change is the smaller single flip. The gain from choosing the best corner in the block and a measure of the resulting displacement are
+\[
+ W=\ind_{\{\text{matching signs}\}}(x+\rho y-1)_+,\qquad
+ T=\ind_{\{W>0\}}\frac{(1-x)^2}{4}.
+\]
+Call the block active when $W>0$. Let $D$ be the center cost minus rounded cost in this block, plus $W$. Then $E=\{\sum_j D_j>0\}$. The best corner is a strict candidate on $E$ and the center is one on $E^c$, ignoring ties. We claim
+\begin{equation}\label{eq:exact}
+ L=\ind_E(1-\rho^2)\sum_{j=1}^b T_j,\qquad
+ \{L>0\}= E\cap\{\max_j W_j>0\}.
+\end{equation}
+On $E$ every candidate corner must differ from rounding in each active block, since the first flip would otherwise improve it. At least one displacement then has magnitude at least $u=(1-x)/2$. Completing a square in either coordinate gives a cost at least $(1-\rho^2)u^2$. The best corner flips the first bit in every active block. In its box take displacements $(u,-\rho u)$ from the target in reflected coordinates. This is feasible because $u<\rho y/2$ and the second coordinate remains in $[0,1/2]$. Equality holds, and inactive blocks permit zero displacement. This argument needs only the cube edges and center spokes.
+
+Set $\alpha=\rho/(1+\rho)$. On the active region the joint density including the sign event is one, and with $t=1-x$ the limits are $0<t<\alpha$, $t/\rho<y<1-t$. Direct integration gives
+\begin{align*}
+ p=\PP(W>0)&=\alpha/2,&
+ \E W&=\rho\alpha/6,\\
+ \E T&=\alpha^3/48,&
+ \E T^2&=\alpha^5/480 .
+\end{align*}
+For example $\E T=\int_0^\alpha (t^2/4)(1-t/\alpha)\,dt$. At $\rho=0$ all four quantities vanish. The relative variance of the sum of the $T_j$ is $O(1/(b\alpha))$, proving \eqref{eq:size}.
+
+The center and rounded residuals have the same marginal law. Hence $\E D=\E W$. Write $D=D_0+\rho R+W$, where $D_0=1/2-|r_1|-|r_2|$ has variance $1/24$. The bounded cross term $R$ is conditionally centered given the absolute values, as it contains the product of the two independent signs. Since $D$ is uniformly bounded and $\E W=O(\rho^2)$, we have $\operatorname{Var}(D)=1/24+O(\rho^2)$. For $\rho$ below a small fixed constant, the Berry--Esseen bound \cite{Berry,Esseen} therefore gives
+\[
+ \PP(E)=\Phi\left(\sqrt{2b/3}\,\frac{\rho^2}{1+\rho}\right)+O(b^{-1/2}).
+\]
+Indeed, replacing the standard deviation by $1/\sqrt{24}$ changes the distribution function by at most $C\sqrt b\,\rho^4\exp(-c_0 b\rho^4)=O(b^{-1/2})$ by the normal density bound. For larger $\rho$ both sides are exponentially close to one by boundedness, positive mean and Hoeffding's inequality \cite{Hoeffding}.
+
+Conditioning on no active block preserves independence. At small $\rho$, the conditional mean of $D$ is $O(\rho)$ and the variance stays bounded below since the excluded event has probability $O(\rho)$ per block. A second Berry--Esseen bound gives $\PP(E\mid\max W_j=0)=1/2+O(b^{-1/2}+\sqrt b\,\rho)$. Multiplication by $(1-p)^b\le\exp(-b\rho/4)$ makes the absolute error $O(b^{-1/2})$ uniformly, with larger $\rho$ again trivial. Subtracting proves \eqref{eq:transition}. The table and the stated example follow by substitution.
+\end{proof}

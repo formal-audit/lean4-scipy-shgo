@@ -1,0 +1,83 @@
+\section{Two counterexamples and a sharp count}\label{sec:stars}
+For a triangulation with vertex set $V$ let $v\sim w$ denote a mesh edge. Define
+\[
+ \M=\{v\in V:f(v)< f(w)\ \text{for all }w\sim v\}.
+\]
+This is SciPy's strict pool before cache filtering. At the witnesses below all incident inequalities are strict, so the rule for directing equal values in \cite[Definition 19]{ESF} does not affect the contradiction. The closed star is the union of all closed incident triangles. We exclude stationary points even from this larger set.
+
+On a square, divide each side into $m$ equal intervals, keep all grid sides and connect every cell center to its four corners. Denote this triangulation by $T_m$. It has $N_m=m^2+(m+1)^2$ vertices. Passing from $m$ to $2m$ subdivides the existing triangles and retains all old samples. These meshes are also weakly Delaunay. Each triangle has a cell side as hypotenuse, and its circumdisk has no sample in its interior.
+
+\begin{thm}\label{thm:refute}
+On $[-1,1]^2$ let $Q(x,y)=(2x+3y)^2+4y^2$. The mesh $T_1$ is adequate under Definition~22 of \cite{ESF}, with one candidate and one stationary point. Every dyadic $m\ge4$ has at least three strict candidates, two with no stationary point in their closed stars. The latter stars are interior when $m\ge8$.
+\end{thm}
+\begin{proof}
+The matrix of $Q$ has eigenvalues $1,16$, and the origin is its only stationary point. It is the center and the only candidate of $T_1$. Thus all stationary points are accounted for even if that is imposed in addition to Definition~22.
+
+In $T_4$ the point $v=(3/4,-1/4)$ has value $13/16$. Its four neighbors are precisely the corners of $[1/2,1]\times[-1/2,0]$ with values $1,5/4,5/4,4$. That square is its closed star and excludes the origin. The antipodal point gives a second example, and zero remains a strict candidate. Multiplying these coordinates by $4/m$ preserves the incidences in question and all strict comparisons by homogeneity. For $m\ge8$ the entire star is strictly interior.
+\end{proof}
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=1.77]
+\foreach \n/\offset in {1/0,4/3.05}{
+\begin{scope}[shift={(\offset,0)}]
+\ifnum\n=4
+\fill[rust!12] (0.5,-0.5) rectangle (1,0);
+\fill[rust!12] (-1,0) rectangle (-.5,.5);
+\fi
+
+\pgfmathtruncatemacro{\last}{\n-1}
+\foreach \i in {0,...,\last} \foreach \j in {0,...,\last}{
+\draw[navy!55] ({-1+2*\i/\n},{-1+2*\j/\n}) rectangle ({-1+2*(\i+1)/\n},{-1+2*(\j+1)/\n});
+\draw[navy!45] ({-1+2*\i/\n},{-1+2*\j/\n}) -- ({-1+2*(\i+1)/\n},{-1+2*(\j+1)/\n});
+\draw[navy!45] ({-1+2*\i/\n},{-1+2*(\j+1)/\n}) -- ({-1+2*(\i+1)/\n},{-1+2*\j/\n});
+\fill[navy] ({-1+(2*\i+1)/\n},{-1+(2*\j+1)/\n}) circle (0.8pt);}
+\foreach \i in {0,...,\n} \foreach \j in {0,...,\n}
+\fill[navy] ({-1+2*\i/\n},{-1+2*\j/\n}) circle (1.05pt);
+\fill[sea] (0,0) circle (2.6pt);
+\ifnum\n=4
+\fill[rust] (.75,-.25) circle (2.35pt) (-.75,.25) circle (2.35pt);
+\node[below,font=\small\sffamily] at (0,-1.07) {41 samples, 3 candidates};
+\else
+\node[below,font=\small\sffamily] at (0,-1.07) {5 samples, 1 candidate};
+\fi
+\end{scope}}
+\end{tikzpicture}
+\caption{The mesh gains two spurious strict candidates (red) around the unique minimum (green). The shaded squares are their closed stars.}\label{fig:stars}
+\end{figure}
+
+The midpoint $(1/2,-1/4)$ of a boundary edge already has value $5/16<13/16$. Directional mean-value arguments on the spokes yield information at different points. They do not enforce the Sperner boundary condition on arbitrarily fine triangulations used in the proof of Theorem~3. In the proof of Theorem~5 the identification of the pool count with the rank of a first homology group is unsupported. Also, insertion of a vertex inside an old star need not make it adjacent to the old center after further subdivision. The vertices $v$ and zero in $T_4$ illustrate the failure of that step. In fact even the torus formed by identifying the sides of a square has first Betti number two over $\mathbb F_2$, whereas the original pool in this example has size one. The counterexample concerns the actual definitions irrespective of that auxiliary surface construction.
+
+\begin{thm}[Independent coordinates and condition number arbitrarily close to one]\label{thm:independent}
+For any $0<\varepsilon\le1$ put $z=(1/2+\varepsilon/16,1/4)$ and
+\[
+ f(x,y)=(x-z_1)^2+(1+\varepsilon)(y-z_2)^2,\qquad (x,y)\in[-1,1]^2.
+\]
+Then $T_1$ is adequate and $T_4$ has at least two strict candidates. The left candidate has no stationary point in its closed star. The conclusions persist on an open set of targets, including targets with no ties on any dyadic mesh.
+\end{thm}
+\begin{proof}
+The center beats even the best coarse corner $(1,1)$ by $1/2+3\varepsilon/8$. Hence the origin is the sole coarse candidate and its star contains the unique stationary point $z$. In $T_4$ take $v=(1/4,1/4)$ and $w=(3/4,1/4)$. The cheapest incident corners of either are $(1/2,0)$ and $(1/2,1/2)$. Their value exceeds $f(v)$ by $\varepsilon/32$, and $f(v)-f(w)=\varepsilon/16$. The star of $v$ ends at $x=1/2$, strictly short of the solution. All required comparisons and separations are strict, so persist under small shifts of $z$. Equalities of any two sampled values lie on a countable union of lines as the mesh varies, a null set. For $\varepsilon=1/n$ the proof has integral certificates after scaling coordinates by $16n$ and weights by $n$.
+\end{proof}
+
+\begin{prop}[No finite set of rays suffices]\label{prop:rays}
+At any interior vertex $v$ of a finite planar triangulation whose closed star leaves an open part of the domain uncovered, some positive definite quadratic with an interior minimizer makes $v$ a strict candidate with no stationary point in its star.
+\end{prop}
+\begin{proof}
+Choose $z$ outside the star and off the finitely many lines through $v$ and a neighbor. Let $L$ be the line through $v,z$. The function $\dist(x,L)^2+\varepsilon\norm{x-z}^2$ is strongly convex with unique minimizer $z$. At $\varepsilon=0$ the value at $v$ is strictly below every neighbor, and the finite comparison margin persists for small positive $\varepsilon$.
+\end{proof}
+
+\begin{thm}[Sharp polynomial growth]\label{thm:count}
+A convex function has at most $2m+1$ strict candidates on $T_m$. For a fixed convex polynomial of degree at most $p$ with a unique interior minimum, where $p\ge2$ is even, the bound improves to
+\[
+  O_f(m^{1-1/(p-1)})=O_f(N_m^{(p-2)/(2p-2)}).
+\]
+The exponent is attained by a single strictly convex polynomial for each $p$. The same $O_f(1)$ conclusion as for $p=2$ holds for every fixed strongly convex function with Lipschitz gradient and interior minimum.
+\end{thm}
+\begin{proof}
+Use $[-1,1]^2$, cell width $h=2/m$. All vertices lie on the $2m+1$ lines $x-y=jh$, $-m\le j\le m$. Consecutive vertices on each line are neighbors. A convex sequence has nondecreasing successive differences, so at most one strict candidate lies on each line.
+
+Let $z$ be the interior minimizer. All candidates approach $z$ uniformly as $h\to0$. Indeed, for an incident step $s$ at a candidate $v$ smoothness gives $\nabla f(v)\cdot s\ge-L\norm{s}^2/2$. An interior vertex admits both signs of both diagonal directions and thus $\norm{\nabla f(v)}=O_f(h)$. Along a subsequence of boundary vertices on a fixed open side or a fixed corner, all feasible axial directions along that face and into the domain are available. In the limit the gradient has nonnegative product with every feasible direction, which for a convex objective implies minimization. This rules out any sequence of boundary candidates. Compactness and uniqueness give the claim.
+
+For a unit vector $e$, the derivative $g_e(t)$ of $f(z+te)$ is nonnegative and nondecreasing for $t\ge0$ in a fixed interior ball of radius $R$. Uniqueness and compactness give $\min_e g_e(R)>0$. Interpolating this polynomial of degree at most $p-1$ at $p$ equally spaced nodes of $[0,r]$, $0<r\le R$, bounds $g_e(R)\le C_p(R/r)^{p-1}g_e(r)$ by the Lagrange formula. Thus $\norm{\nabla f(v)}\ge c_f\norm{v-z}^{p-1}$. Strong convexity gives the analogous linear estimate directly. Only $O_f(1+h^{1/(p-1)}/h)$ diagonal lines meet the resulting ball.
+
+For the lower bound take $G_p(x,y)=(x-3y)^2+y^p$. The invertible linear change of variables to $(x-3y,y)$ gives strict convexity and a unique stationary point. For even $m$, points $(3y,y)$ with $y=jh/2$ and $j>0$ odd are centers whenever interior to the grid. At their corners the first term is at least $h^2$, and the second can fall by at most $ph y^{p-1}/2$. For $p>2$, choosing $y\le c_p h^{1/(p-1)}$ with small enough $c_p>0$ gives the required number of strict candidates. For $p=2$ the origin alone gives the constant lower bound. In each case $T_1$ was adequate.
+\end{proof}

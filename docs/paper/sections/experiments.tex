@@ -1,0 +1,51 @@
+\section{Computational checks}\label{sec:rep}
+\subsection{Default calls on randomly translated least squares}
+For each even $d$ we minimized $\sum_{j=1}^{d/2}Q((z-Z)_{2j-1},(z-Z)_{2j})$ on $[0,1]^d$, drawing a new uniform $Z$ for every call. The table uses NumPy 2.3.5, SciPy 1.17.0 and \texttt{default\_rng(4200+d)}. All calls reported success. The error cutoff is an empirical convention. Theorem~\ref{thm:area} concerns the exact exclusion event.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Dimension & Calls & Loss $>10^{-8}$ & Fraction & Mean loss\\
+\midrule
+2&2,000&485&24.25\%&0.0200\\
+4&1,000&412&41.20\%&0.0424\\
+6&500&276&55.20\%&0.0542\\
+8&100&72&72.00\%&0.0805\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two-dimensional test agreed with the region calculation on every draw. These are frequencies for a specified family. The first mesh uses $2^d+1$ samples, which limits practical high-dimensional testing.
+
+\subsection{Refinement runs}
+For $P$ we ran cumulative complete levels. For $H$ we made fresh calls with the integer \code{n} equal to $N_k$. The best grid columns refer to samples alone.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$N_k$ & Best grid $P$ & Returned $P$ & Best grid $H$ & Returned $H$\\
+\midrule
+13&1.259888&0.279625&80.000000&80\\
+41&0.313118&0.279625&25.214844&80\\
+145&0.078164&0.279625&6.322021&80\\
+545&0.019534&0.279625&1.581650&80\\
+2,113&0.004883&0.279625&0.395484&80\\
+8,321&0.001221&0.279625&0.098875&80\\
+\bottomrule
+\end{tabular}
+\end{center}
+The independent checker uses rational arithmetic, including the edge tests through level 6. It compares the generated edges with SciPy's mesh before local minimization and checks the graph on distinct vertices during cumulative runs. The star routine can include the processed seed in its own neighbor set. That extra comparison cannot create a strict candidate. We repeated the deterministic tests with the three SHGO Python modules from v1.18.1 loaded on the installed 1.17.0 runtime. This additional check leaves the rest of the runtime at 1.17.0.
+
+\subsection{Independent geometric checks}
+Rational polygon clipping reproduces the two probabilities for $Q$ and the formulas for $F_n$ for $1\le n\le100$. A separate full-graph calculation tests 8,192 target locations per shape and mesh, using an interior cell for $m\ge4$. For example at $m=16$ it finds $2422/8192$ exclusions for $Q$ and $8023/8192$ for $F_{100}$, compared with $37/128$ and $50/51$.
+
+For the block theorem, 600 small cases through dimension ten agreed with exhaustive enumeration of one-bit-stable corners and the center test. In 600 additional rational instances through dimension eight we checked the exact loss. When the center lost, the checker minimized on each block box by testing the target and the constrained minimum along each edge. The smallest total over one-bit-stable corners agreed exactly with \eqref{eq:exact}. The checker also verified the independent-coordinate examples of Theorem~\ref{thm:independent} through $n=100$. The next table uses the block reduction \eqref{eq:exact} with 2,048 draws per row and $b=8192$. Such a calculation avoids enumerating $2^{16384}$ corners. These are simulations of the mathematical event, separate from the SciPy runs.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+$\rho$ & Observed exclusion & Main term of \eqref{eq:transition}\\
+\midrule
+$b^{-1}$ & 0.195801 & 0.196721\\
+$b^{-1/2}$ & 0.502441 & 0.503560\\
+$b^{-1/4}$ & 0.790527 & 0.769997\\
+$b^{-1/8}$ & 1.000000 & 1.000000\\
+\bottomrule
+\end{tabular}
+\end{center}

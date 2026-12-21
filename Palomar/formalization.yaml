@@ -1,0 +1,319 @@
+version: "v0.4"
+
+project:
+  name: When SHGO misses the only minimum
+  description: >-
+    A least-squares quadratic has a unique stationary point, yet refining a
+    square mesh produces strict graph minima whose incident squares miss it.
+    On the shifted square every dyadic candidate box excludes the origin.
+    The sharp loss over rational points in those boxes is 4/(13m²) for m
+    cells per side. A quartic has adjacent equal samples of value at most
+    6/m², yet its only launching level restricts the loss to at least 31/112.
+    A process keeping its local state on empty levels retains that result.
+    The certificates include independent squared errors, quartic growth
+    witnesses, planar polygon sums and the constrained optimum for a
+    coupled pair. The manuscript treats probability, convergence and SciPy
+    experiments separately.
+  authors:
+    - The-Anh Vu-Le
+  responsible_maintainers:
+    - name: The-Anh Vu-Le
+      github: vltanh
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.OC, math.NA]
+  msc2020: ["90C26", "90C56", "65K10"]
+
+sources:
+  - title: When SHGO misses the only minimum
+    type: manuscript
+    location: docs/paper/main.pdf
+    relationship: formalizes
+    note: >-
+      The deterministic certificates of Sections 3, 4, 5 and 7 are specified
+      in Section 10. The statement map and the scope of the accompanying
+      analysis are in docs/results.md.
+  - title: A simplicial homology algorithm for Lipschitz optimisation
+    authors: [Stefan C. Endres, Carl Sandrock, Walter W. Focke]
+    type: article
+    location: https://doi.org/10.1007/s10898-018-0645-y
+    relationship: background
+    note: >-
+      Definitions 17 to 22 and Theorems 3 and 5 motivate the counterexamples.
+      The comparisons at the false stars are strict. The quartic uses a
+      different treatment of ties from Definition 19.
+  - title: Towards robust topology of sparsely sampled data
+    authors: [Carlos D. Correa, Peter Lindstrom]
+    type: article
+    location: https://doi.org/10.1109/TVCG.2011.245
+    relationship: background
+    note: Section 3.2 discusses false graph minima under random sampling.
+  - title: SciPy simplicial homology global optimization
+    type: software
+    location: https://github.com/scipy/scipy/blob/v1.17.0/scipy/optimize/_shgo.py
+    relationship: background
+    note: >-
+      The strict graph, the artificial local bounds and the local-result
+      cache motivate the model. The software is tested separately.
+  - title: Local bounds and retrying on the original domain
+    type: issue comment
+    location: https://github.com/scipy/scipy/issues/18717#issuecomment-7875984154
+    relationship: background
+    note: Diagnosis of artificial bounds in successful but improvable calls.
+  - title: A returned objective worse than an evaluated point
+    type: issue
+    location: https://github.com/scipy/scipy/issues/27308
+    relationship: background
+    note: >-
+      A contemporaneous report of adjacent tied global samples suggests
+      retaining the best feasible evaluation. The quartic addresses
+      persistence over cumulative levels.
+
+related_formalizations:
+  - id: https://github.com/gaetanserre/LeanGO
+    relationship: independent
+    note: Stochastic iterative global optimization, consulted for context.
+  - id: https://github.com/gaetanserre/LipoCons
+    relationship: independent
+    note: >-
+      The consistency and coverage equivalence provides context for
+      Proposition 8.2 in the manuscript.
+  - id: https://github.com/vltanh/lean4-fixed-point
+    relationship: independent
+    note: >-
+      Sperner.count_eq_one illustrates the face condition in Sperner's
+      lemma. The counterexample uses direct comparisons.
+
+status:
+  scope: >-
+    Lean proves finite strict candidate lists for the quadratic, the
+    stationary equations under explicit scalar laws, independent-error
+    witnesses for ε = 1/n, a slope lemma and quartic growth witnesses.
+    The planar results check rational inequalities and determinant sums.
+    The pair results compare corner costs and certify a block optimum
+    after clearing denominators. For the shifted square Lean connects
+    graph membership to lattice coordinates, proves a rational lower bound
+    with an attaining point on every dyadic level, and proves quartic
+    pool emptiness for m ≥ 4 with 3 not dividing m. The state recurrence
+    assumes retention on empty pools. The lower bound 31/112 applies to
+    rational points with first coordinate at least 1/2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: Codex
+      tool_setup: >-
+        Lean 4.37.1, standard library, exact integer normalization, omega,
+        kernel reduction, library axiom audit and Lake Comparator.
+        The formalize-math-paper workflow (vltanh/formalize-math-paper
+        4.8.1) guided packaging and independent mathematical and literature
+        checks.
+      cost:
+        wall_time: not tracked across the original development
+        spend_usd: not tracked
+        hardware: local machine
+      prompting_notes: Preserve the scope of the deterministic proofs and distinguish finite tests.
+  spend_usd: not tracked
+  notes: >-
+    The maintainer supplied the manuscript, proof library and experiments.
+    See docs/CREDITS.md for the procedure and review.
+
+fidelity:
+  divergences: >-
+    The formalization covers the deterministic claims identified in Section 10.
+    The full centered lists for Q are at m = 1 and m = 4. The origin and
+    antipodal centers win for every even m ≥ 4, including the stated dyadic
+    grids. Geometric star interpretation uses manuscript arguments. The
+    algebraic stationary equations require zero identities and cancellation
+    of doubling. The independent family uses
+    positive integer n, and growth witnesses use degree four at m = 4n³.
+    The polygon sums do not prove real areas or frequencies. Block
+    certificates concern comparisons and attainment, with the probabilistic
+    assembly in the manuscript. Box inequalities use integer numerators
+    and positive common denominators. The general growth bound, the
+    spectral criterion, analytic and probabilistic claims, the fresh-search
+    example H and the safeguards of Section 8 have manuscript proofs.
+    The formalization excludes the implementation and floating-point behavior.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - Independent mathematical review of the manuscript, Challenge and mesh proofs
+    - Independent check of the literature and software attributions
+  notes: >-
+    The checks included direct comparison with the source, exact arithmetic,
+    SciPy replication and independent kernel replay. No human review is claimed.
+
+alignment:
+  namespace: ShgoChallenge
+  statements:
+    - source: "thm:refute"
+      lean: ShgoChallenge.exact_remainder
+      module: Palomar.Solution
+      status: proved
+      note: Exact quadratic remainder for the linear gradient.
+    - source: "thm:refute"
+      lean: ShgoChallenge.strong_convexity
+      module: Palomar.Solution
+      status: proved
+      note: The remainder dominates squared Euclidean distance.
+    - source: "thm:refute"
+      lean: ShgoChallenge.refinement
+      module: Palomar.Solution
+      status: proved
+      note: Full strict pools on the centered meshes at m = 1 and m = 4.
+    - source: "thm:refute"
+      lean: ShgoChallenge.refined_centers
+      module: Palomar.Solution
+      status: proved
+      note: The origin and antipodal witnesses win for every even m ≥ 4.
+    - source: "thm:refute"
+      lean: ShgoChallenge.star_vertices
+      module: Palomar.Solution
+      status: proved
+      note: Neighbors of the refined witness in half-cell indices.
+    - source: "thm:refute"
+      lean: ShgoChallenge.square_refutation
+      module: Palomar.Solution
+      status: proved
+      note: Unique coarse solution and exclusion from the indicated refined square under the stated scalar laws.
+    - source: "thm:independent"
+      lean: ShgoChallenge.independent_stars
+      module: Palomar.Solution
+      status: proved
+      note: Strict comparisons and stationary equations for ε = 1/n.
+    - source: "thm:independent"
+      lean: ShgoChallenge.sep_margin
+      module: Palomar.Solution
+      status: proved
+      note: Exact margins in integer units.
+    - source: "thm:count"
+      lean: ShgoChallenge.one_per_diagonal
+      module: Palomar.Solution
+      status: proved
+      note: Monotone differences preclude distinct strict minima along a diagonal.
+    - source: "thm:count"
+      lean: ShgoChallenge.many_seeds
+      module: Palomar.Solution
+      status: proved
+      note: Strict quartic centers at m = 4n³ for each index from 0 through n² − 1.
+    - source: "thm:count"
+      lean: ShgoChallenge.witness_injective
+      module: Palomar.Solution
+      status: proved
+      note: Different indices give distinct centers.
+    - source: "thm:area"
+      lean: ShgoChallenge.missed_region
+      module: Palomar.Solution
+      status: proved
+      note: Rational target inequalities for the corner (1, 0).
+    - source: "thm:area"
+      lean: ShgoChallenge.same_sign_safe
+      module: Palomar.Solution
+      status: proved
+      note: The positive cross term forces both offsets below half the side.
+    - source: "thm:area"
+      lean: ShgoChallenge.trap_area
+      module: Palomar.Solution
+      status: proved
+      note: Scaled shoelace identity for the exclusion trapezoid.
+    - source: "thm:frequency"
+      lean: ShgoChallenge.simplify_center
+      module: Palomar.Solution
+      status: proved
+      note: Reduction of the half-cell spoke inequalities for Q.
+    - source: "thm:frequency"
+      lean: ShgoChallenge.simplify_grid
+      module: Palomar.Solution
+      status: proved
+      note: Reduction of the spoke and axial inequalities for Q.
+    - source: "thm:frequency"
+      lean: ShgoChallenge.later_areas
+      module: Palomar.Solution
+      status: proved
+      note: Cyclic determinant sums for the displayed center and grid polygons.
+    - source: "thm:frequency"
+      lean: ShgoChallenge.necessary_strip
+      module: Palomar.Solution
+      status: proved
+      note: Necessary diagonal test for the tilted family.
+    - source: "thm:blocks"
+      lean: ShgoChallenge.best_of_four
+      module: Palomar.Solution
+      status: proved
+      note: Comparison of the possible bit flips in a block.
+    - source: "thm:blocks"
+      lean: ShgoChallenge.product_choice
+      module: Palomar.Solution
+      status: proved
+      note: Strict improvement of the product cost exactly when a block improves.
+    - source: "eq:exact"
+      lean: ShgoChallenge.exact_block_lower
+      module: Palomar.Solution
+      status: proved
+      note: Lower bound when a displacement has magnitude at least u in some coordinate.
+    - source: "eq:exact"
+      lean: ShgoChallenge.exact_block_attained
+      module: Palomar.Solution
+      status: proved
+      note: Feasibility and equality for the improving flip after scaling by l.
+    - source: "thm:all"
+      lean: ShgoChallenge.default_seed
+      module: Palomar.Solution
+      status: proved
+      note: Unique shifted seed for the first square.
+    - source: "thm:all"
+      lean: ShgoChallenge.artificial_bounds
+      module: Palomar.Solution
+      status: proved
+      note: The seed neighbors determine the artificial bound.
+    - source: "thm:all"
+      lean: ShgoChallenge.downhill
+      module: Palomar.Solution
+      status: proved
+      note: Positive first derivative at the constrained optimum.
+    - source: "thm:all"
+      lean: ShgoChallenge.box_lower
+      module: Palomar.Solution
+      status: proved
+      note: Every rational point of every dyadic candidate box costs at least 4/(13m²).
+    - source: "thm:all"
+      lean: ShgoChallenge.box_attained
+      module: Palomar.Solution
+      status: proved
+      note: A dyadic candidate and a rational point of its clipped box attain the bound.
+    - source: "thm:quartic"
+      lean: ShgoChallenge.quartic_expansion
+      module: Palomar.Solution
+      status: proved
+      note: The diagonal energy equals the scaled quartic.
+    - source: "thm:quartic"
+      lean: ShgoChallenge.initial_levels
+      module: Palomar.Solution
+      status: proved
+      note: Empty first pool, unique next seed and its neighbors.
+    - source: "thm:quartic"
+      lean: ShgoChallenge.empty_pool
+      module: Palomar.Solution
+      status: proved
+      note: All m ≥ 4 with 3 ∤ m have an empty pool.
+    - source: "thm:quartic"
+      lean: ShgoChallenge.full_barrier
+      module: Palomar.Solution
+      status: proved
+      note: The quartic costs at least 31/112 on the rational half-space x ≥ 1/2.
+    - source: "thm:quartic"
+      lean: ShgoChallenge.retain
+      module: Palomar.Solution
+      status: proved
+      note: A process that keeps its state on empty pools retains the level 1 state.
+    - source: "thm:quartic"
+      lean: ShgoChallenge.vanishing_samples
+      module: Palomar.Solution
+      status: proved
+      note: Adjacent equal samples and the bound 6/m² on every complete level.

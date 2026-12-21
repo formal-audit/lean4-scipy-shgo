@@ -1,0 +1,14 @@
+\section{Formal verification and its scope}\label{sec:lean}
+The accompanying Lean~4.37.1 project uses only the standard library. The integer coordinates in the files are numerators with shared positive denominators. On $[-1,2]^2$ a vertex is $(X,Y)/(2m)$ with $X=3i-2m$, $Y=3j-2m$, $0\le i,j\le2m$ of matching parity. A diagonal step changes both numerators by $\pm3$. Requiring strict improvement over only these neighbors is a weaker candidate test, so ruling it out suffices. Lean evaluates the finite graph certificates by kernel reduction.
+
+\begin{itemize}
+\item \code{Basic} and \code{Star} verify the two candidate lists, incident vertices, quadratic identities, gradient equations, default seed and loss certificate. The abstract stationarity argument uses cancellation of doubling and the zero identities, so the linear equations are not restricted to rational solutions. Star membership at the origin is explicit in the abstract theorem.
+\item \code{Independent} proves the coarse and both refined center tests, strict margins and exclusion by the stationary equations for all positive integers $n$ in Theorem~\ref{thm:independent}.
+\item \code{Mesh} proves exclusion and the rational loss inequality for all dyadic levels, with a uniqueness test for the best sample. \code{Persistence} proves the first two candidate lists for $P$, absence of later seeds for all $m\ge4$ with $3\nmid m$, the quadratic barrier and a general keep-on-empty recurrence.
+\item \code{Certificates} combines the stationary equations with explicit closed-square inequalities, checks attainment of the exact quadratic bound and proves the quartic expansion, full barrier and presence of tied samples of value at most $6/m^2$ at every level.
+\item \code{Candidates} proves the wins in Theorem~\ref{thm:refute} for every even $m\ge4$ and connects the shifted indices to the numerator lattice. It proves the sharp rational box bound and its attainment for the filtered candidate lists, emptiness of the quartic pool for $m\ge4$ with $3\nmid m$, and retention from level 1 under the empty-pool rule.
+\item \code{Growth} constructs $n^2$ distinct witnesses for $G_4$ at $m=4n^3$ for $n\ge2$ and proves a one-dimensional slope lemma. \code{Area} checks the planar inequalities for $Q$ and the integer shoelace sums of the stated polygons.
+\item \code{Blocks} proves the four-corner comparisons, product minimum test, exact block lower bound and feasible equality case after denominator clearing, and the necessary strip for $F_n$.
+\end{itemize}
+
+Geometry, smoothness, integration, probability, the spectral criterion and the general growth bound use manuscript arguments. SciPy and floating-point behavior are tested separately. Run \code{lake build} and \code{lake env lean scripts/Audit.lean} to compile the certificates and audit their axioms.

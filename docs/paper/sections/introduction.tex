@@ -1,0 +1,29 @@
+\section{Introduction}\label{sec:intro}
+Suppose a scientist fits two linear equations by least squares. There is no noise, the equations are independent, and the exact solution lies well inside the permitted range. Can a global optimizer declare success at an answer that improves immediately if one of the fitted numbers is reduced? The following call does so, without any optional arguments.
+\begin{verbatim}
+    from scipy.optimize import shgo
+
+    def Q(z):
+        x, y = z
+        return (2*x + 3*y)**2 + 4*y*y
+
+    r = shgo(Q, [(-1, 2)]*2)
+    print(r.success, r.x, r.fun)
+    # True  [ 0.5  -0.23076924]  0.3076923076923084
+\end{verbatim}
+The true answer is $(0,0)$, where both squares vanish. The search checks the four corners and the center. Its preferred sample is $(2,-1)$. It then tells the local solver to keep $x$ at least $1/2$. Even a perfect local solver cannot undo that decision.
+
+What happens as the number of variables grows? Consider fitting many independent pairs of equations. Within each pair the two variables interact slightly. The interactions can become so weak that the quadratic approaches a perfectly round bowl in operator norm. There are still enough chances for a misleading comparison that, with probability approaching one, \emph{every} local search excludes the solution. For an explicit sequence even the best attainable sum of squared errors grows without bound. Here the randomness is only in where we place the solution. The algorithm, its grid and the shape of the bowl are fixed for each dimension. The loss per variable can simultaneously vanish.
+
+In two dimensions even independent measurements can produce a false local minimum on the grid. Giving one squared error a slightly larger weight than the other suffices. A finer grid can then produce two apparent minima where the original grid correctly indicated one. In this example a second search can still reach the solution. This distinction matters when using the number of candidates to infer how many explanations fit a dataset.
+
+There are two different questions about a growing sample. One asks whether the search boxes at an individual level contain the exact answer. The other asks whether the returned value eventually approaches the right value. We show how the answer to the first can be negative on almost all fine levels while the error tends to zero. We also give an example where the optimizer measures increasingly good points, yet keeps reporting the same, worse answer. That last example depends on how SciPy handles exact ties and previous local results.
+
+\subsection{Contributions and scope}
+Simplicial homology global optimization (SHGO) constructs a directed graph from sampled objective values and starts local searches at its graph minima. Endres, Sandrock and Focke \cite{ESF} use the stars of these vertices to reason about continuous stationary points and the number of distinct starts. The claims in question have been repeated in a diffusion MRI application \cite{IVIM}. We treat three distinct objects.
+\begin{enumerate}
+\item For the mathematical construction of \cite{ESF}, Section~\ref{sec:stars} disproves Theorems 3 and 5 using strict comparisons, and determines the sharp growth order of the pool for fixed convex polynomials of bounded even degree.
+\item For SciPy's search boxes, Section~\ref{sec:plane} gives exact planar exclusion probabilities. Section~\ref{sec:blocks} gives two threshold scales and the loss law for weakly coupled pairs. Section~\ref{sec:general} gives a necessary and sufficient condition for vanishing loss per coordinate for arbitrary uniformly conditioned quadratic matrices.
+\item For the cumulative strict-comparison procedure in SciPy, Section~\ref{sec:levels} proves an all-level obstruction and a separate persistent value gap. Section~\ref{sec:repair} gives sufficient conditions and remedies. Sections~\ref{sec:rep} and \ref{sec:lean} describe tests and the boundaries of the formalization.
+\end{enumerate}
+The results concern specified algorithms and objective families. A success flag records termination. It supplies no independent certificate of global optimality. The first-call results alone would not contradict an asymptotic convergence theorem.

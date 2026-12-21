@@ -1,0 +1,98 @@
+\section{Which solutions are excluded?}\label{sec:plane}
+\subsection{Model of the default search}
+Fix $d\ge2$. Take a positive definite symmetric matrix $A$ and a target $Z$ uniform on $[0,1]^d$. Minimize
+\[
+ f_Z(x)=(x-Z)^\top A(x-Z),\qquad x\in[0,1]^d .
+\]
+A comparison tie between distinct samples occurs on an affine hyperplane, hence with probability zero, even over countably many levels. We omit such ties in probability statements.
+
+For the default simplicial search with no constraints besides the unit box, the first complete complex has the cube corners and its center $o$. We use only the cube edges and the spokes from $o$ to every corner. In the construction of \cite{SciPyCode}, the product construction copies edges to the opposite layer, joins corresponding vertices and retains adjacency of the origin to the other vertices. The centroid split removes the long origin-to-opposite-corner edge and joins the centroid to its endpoints and to the remaining neighbors of the origin. This gives all the stated edges. Additional corner edges in higher dimensions do not affect any proof below. In dimension two the graph is exactly $T_1$.
+
+The routine \code{construct\_lcb\_simplicial} restricts each coordinate to the nearest strictly lower and higher neighbor coordinates, using the input bounds when necessary. Consequently the center gets the full cube and each corner $v$ gets its half-size subcube $B_v=(v+[0,1]^d)/2$. On $T_m$ the general rule is a square of radius $1/(2m)$ in maximum norm, clipped to the domain. Define the ideal loss
+\[
+ L_A(Z)=\min_{v\in\M}\ \min_{x\in B_v} f_Z(x).
+\]
+Set $B_o=[0,1]^d$. Thus $L_A>0$ means every proposed box excludes the solution. This is a lower bound on any returned objective from these boxes if the solves respect their bounds. No claim about floating-point stopping tolerances is needed. Write $p_0=\PP(L_A>0)$ for the first level.
+
+\begin{thm}[Exact planar probability]\label{thm:area}
+After swapping coordinates and reflecting axes let $A$ have diagonal $a\le b$ and off-diagonal $c\ge0$. If $c=0$ or $a=b$, then $p_0=0$. Otherwise
+\[
+ B=\frac{b-a}{4(b-c)},\quad D=\frac{ab-c^2}{c(b-c)},\quad
+ w=\min\{1/2,B/D\},\qquad p_0=2Bw-Dw^2 .
+\]
+In particular $0<p_0<1/2$ in this case. The supremum $1/2$ is sharp. For $Q$ the answer is $19/84$.
+\end{thm}
+\begin{proof}
+There is exactly one strict candidate off the tie set. Adjacent vertices cannot both win, and opposite corners cannot both beat their midpoint by convexity. The sampled best is a candidate. Measure the coordinates $u,v$ of $Z$ inward from a corner. If the cross coefficient in these coordinates is positive or zero, comparison with the two axial neighbors forces $u,v<1/2$. The two remaining, opposite corners have coefficient $-c$, with $c>0$. Winning means
+\[
+ au-cv<a/2,\quad bv-cu<b/2,\quad
+ (a-c)u+(b-c)v<(a+b-2c)/4 .
+\]
+The last upper bound on $v$ starts below $1/2$ at $u=0$ and has slope $(c-a)/(b-c)<c/b$, making the second redundant. For $u\le1/2$ the last upper bound is at most $1/2$ by checking the endpoints. For $u=1/2+s$, $0<s\le1/2$, the remaining conditions are
+\[
+ (a/c)s<v<B+\frac{c-a}{b-c}s .
+\]
+The upper endpoint is below one on this interval by $a+b>2c$. The length is $(B-Ds)_+$, where $r_+=\max(r,0)$. Integrating for both corners proves the formula, including zero at $a=b$. Since $B<1/2$ the bound follows. Substitution for $Q$ gives $B=9/28$, $D=8/21$. For the family
+\begin{equation}\label{eq:tilt}
+ F_n(x,y)=(nx+(n+1)y)^2+y^2,\qquad n=1,2,\ldots,
+\end{equation}
+the formula is $(2n^2+3n+2)/(4(n+1)(n+2))$, which tends to $1/2$.
+\end{proof}
+
+\begin{prop}[The zero-probability cases in higher dimension]\label{prop:diagonal}
+For $d\ge3$, $p_0=0$ if and only if $A$ is diagonal.
+\end{prop}
+\begin{proof}
+A diagonal form has its best corner at the coordinatewise rounding of $Z$. If the center beats it, the center is a candidate. Otherwise that corner wins and contains the solution in its box.
+
+For $a_{ij}\ne0$ choose the endpoint $i$ with $a_{ii}\le a_{jj}$. Place $Z$ at the midpoint of a cube edge parallel to coordinate $i$. Each endpoint has loss $a_{ii}/4$, whereas the average center loss over choices of the other bits is $\sum_{k\ne i}a_{kk}/4>a_{ii}/4$. Choose an edge where both endpoints beat the center. Perturb the other coordinates slightly inward. A generic perturbation breaks the endpoint tie since the comparison depends nontrivially on coordinate $j$. Move coordinate $i$ a still smaller distance toward the losing endpoint. The only corner box containing the target belongs to the loser, which has an improving edge, and the center also loses. Strictness gives a nonempty open set.
+\end{proof}
+
+\subsection{Frequency on fine square meshes}
+Write $p_k$ for the probability of exclusion on the fresh mesh $T_{2^k}$, before caching or incorporating earlier results. Let $S=[-1/2,1/2]^2$ and define
+\begin{align*}
+ C&=\{r\in S:4|r^\top A e|<e^\top A e,\ e=(1,1),(1,-1)\},\\
+ V&=\{r\in C:2|(Ar)_i|<a_{ii},\ i=1,2\}.
+\end{align*}
+Here and below $|C|$ denotes area.
+\begin{thm}[A frequency law]\label{thm:frequency}
+We have $p_k=p_\infty+O(2^{-k})$ with $p_\infty=1-|C|-|V|\ge p_0$. For almost every single fixed target, the fraction of levels $0\le k<K$ on which the target is excluded tends to $p_\infty$ as $K\to\infty$. The zero cases are exactly those of Theorem~\ref{thm:area}. For $Q$, $p_\infty=37/128$. For \eqref{eq:tilt}, $p_\infty=1-2/(n+2)$, so the supremum is one.
+\end{thm}
+\begin{proof}
+Except on boundaries only the center of the target cell and the nearest grid corner can cover $Z$ with their boxes. In units of one cell, the offsets from each of these two samples separately are uniform on $S$, by translation modulo one. At an interior cell their respective tests are exactly $C$ and $V$ by expansion along the spokes and axial edges. They cannot both win because they share an edge. Boundary cells have total area $O(2^{-k})$. Removing the external comparisons can only help the covering corner, proving $p_\infty\ge p_0$ by comparison with an isolated cell.
+
+For a fixed interior target the boundary correction eventually disappears. The point within the cell evolves by doubling both coordinates modulo one. This map preserves Lebesgue measure and is ergodic. Indeed, for an invariant square-integrable function every Fourier coefficient indexed by a vector with some odd entry vanishes, and at twice a vector the coefficient equals that at the vector. Only the constant survives. Apply the pointwise ergodic theorem \cite{Birkhoff} to the exclusion indicator.
+
+For diagonal $A$ the nearest grid corner and cell center are respectively the best samples of their two types. For equal diagonal entries both $C$ and $V$ are, up to boundaries, the diamond $|r_1|+|r_2|<1/2$. This proves the zero cases. For $Q$, writing $r=(x,y)$, the only binding strip for $C$ is $|8x+28y|<5$ and $V$ adds $|4x+6y|<2$. For reproducibility the successive vertices of the latter polygon, multiplied by 224, are
+\[
+ (112,-72),\ (112,0),\ (91,14),\ (-112,72),\ (-112,0),\ (-91,-14).
+\]
+The areas are $5/14$ and $317/896$. Finally for $F_n$ the difference spoke requires $|s|<1/2$ with $s=nx+(n+2)y$. Both regions are exactly this strip inside $S$. To check the other inequalities use
+\[
+ (Ar)_1=\frac{n^2 x+n(n+1)s}{n+2},\qquad (Ar)_2=(Ar)_1+s.
+\]
+The first absolute value is at most $n(2n+1)/(2(n+2))\le n^2/2$. The second axial inequality and the sum spoke follow from $|(Ar)_2|< n^2/2+1/2$ and $4|(Ar)_1+(Ar)_2|<4n^2+2$. Each vertical slice of the strip has length $1/(n+2)$.
+\end{proof}
+
+\subsection{How often does a false star recur?}
+An individual false star and exclusion from the union of search boxes have different thresholds. The following gives a sharp criterion for the former at interior samples.
+
+\begin{thm}[Interior stars under translation]\label{thm:starfreq}
+In two dimensions every strict candidate at an interior vertex has the target in its closed star for every translation and mesh if and only if $a=b$. When $a\ne b$, almost every fixed interior target has a false center star on a set of dyadic levels of positive natural density. For diagonal $A$ with $1<b/a\le3$, that density is exactly
+\[
+ \frac{(b-a)^2}{8ab}.
+\]
+In this diagonal case almost every such target has a second, correct candidate on each of the offending levels.
+\end{thm}
+\begin{proof}
+Extend the definition of $C$ by dropping the restriction $r\in S$, obtaining a bounded open parallelogram $C_*$. For equal diagonal entries it is the diamond $|r_1|+|r_2|<1/2$. Each interior grid vertex also obeys the same four spoke inequalities. The diamond lies in the closed star of either type of vertex.
+
+Take $a<b$, $c\ge0$ as before. On $C_*$ the supremum of the first coordinate is
+\[
+ \frac{(b-c)(a+b+2c)+(b+c)(a+b-2c)}{8(ab-c^2)}
+ =\frac12+\frac{b(b-a)}{4(ab-c^2)}>\frac12 .
+\]
+Indeed in the coordinates $Ar$ the two strip constraints bound the sum and difference independently, and $b\pm c$ are positive. Thus $C_*\setminus S$ has an open portion. Projecting this set modulo the integer lattice, shifted by the cell center, gives exactly the event of some false center star once boundary effects disappear. For an interior target the latter holds eventually by boundedness of $C_*$. The same ergodic argument as in Theorem~\ref{thm:frequency} applies, and gives positive density. This remains true almost everywhere in the open region where the initial center wins and the initial mesh is adequate.
+
+For $c=0$ we have $a|r_1|+b|r_2|<(a+b)/4$. The part outside $S$ consists of two triangles of horizontal width $(b-a)/(4a)$ and vertical base $(b-a)/(2b)$. For $b\le3a$ they project without overlap up to null sets. Their combined area is the displayed density. Axial comparisons prevent a false interior grid star in the diagonal case. A nearest center or nearest grid corner is a true candidate by the best-sample argument, and its star contains the target. For almost every target it is distinct from the false center.
+\end{proof}

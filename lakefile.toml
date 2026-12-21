@@ -1,6 +1,11 @@
 name = "shgo"
 version = "0.1.0"
-defaultTargets = ["Shgo"]
+keywords = ["math", "optimization"]
+defaultTargets = ["Shgo", "Palomar"]
 
 [[lean_lib]]
 name = "Shgo"
+
+[[lean_lib]]
+name = "Palomar"
+roots = ["Palomar.Challenge", "Palomar.Solution"]

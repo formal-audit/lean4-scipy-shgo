@@ -1,0 +1,23 @@
+\section{Sufficient conditions and safeguards}\label{sec:repair}
+\begin{prop}[Certifying the star]\label{prop:star}
+Let a closed star lie in the domain with $v$ interior to the star. Suppose $\nabla f$ is $L$-Lipschitz there. If for each boundary face with vertex set $F$ we have $\min_{a\in F}f(a)>f(v)+L\diam(F)^2/4$, the star contains a stationary point.
+\end{prop}
+\begin{proof}
+For every opposite boundary face with vertices $a_i$, let $y=\sum_i\lambda_i a_i$ be any convex combination. The interpolation estimate of \cite[Equation (3.4)]{CWY} follows here by averaging the smoothness upper bound at $y$ over the vertices. It gives
+\[
+ f(y)\ge \sum_i\lambda_i f(a_i)-\frac L2\sum_i\lambda_i\|a_i-y\|^2
+ \ge \min_i f(a_i)-\frac L4\operatorname{diam}(\{a_i\})^2 .
+\]
+The last inequality follows by expressing the variance as half the mean squared distance between independent draws. If the last lower bound exceeds $f(v)$ on every boundary face, compactness places a minimizer in the interior of the star. It is stationary.
+\end{proof}
+
+\begin{prop}[Retain the best feasible evaluation]\label{prop:fix}
+On a compact box with continuous objective, the better of the best feasible sample and any feasible local incumbents converges in value as the sample fill distance tends to zero. On a rectangular grid of maximum step $h$ including all endpoints, for a differentiable objective with $L$-Lipschitz gradient the value gap is at most $Ldh^2/8$.
+\end{prop}
+\begin{proof}
+Uniform continuity gives the first claim. Choose a minimizer $z$. Round each free coordinate to the nearest grid value and leave coordinates on the boundary fixed. The displacement has squared norm at most $dh^2/4$ and has zero product with $\nabla f(z)$ by first-order optimality on the face. Apply the smoothness upper estimate.
+\end{proof}
+
+Even without this safeguard, a unique best sample is a strict candidate. On nested meshes of vanishing fill distance, if every such new candidate is processed without worsening its value, its result is retained, and uniquely best levels occur arbitrarily late, the cumulative incumbent converges in value. A reused best sample already has a result at least as good. In particular this argument applies almost surely to the translated quadratics considered above, by the countable tie exclusion. It explains why the frequency result does not imply a persistent value gap.
+
+For a finite-budget solution, check optimality in the original domain. At an artificial boundary a retry in the original box, as proposed in \cite{Bounds}, may help. The original box first-order conditions are sufficient for convex objectives. For general smooth objectives they are only necessary. Neither retaining evaluations nor retrying alone certifies global optimality at finite budget for general objectives.

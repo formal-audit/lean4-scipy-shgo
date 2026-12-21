@@ -1,0 +1,63 @@
+\section{Full refinements and the reported value}\label{sec:levels}
+Use $[-1,2]^2$ throughout. Level $k\ge0$ has $m=2^k$ cells per side, $t=1/m$, cell width $3t$, and $N_k=m^2+(m+1)^2$ samples. A full refinement replaces every cell by four cells with their own centers. This is the two-dimensional mesh of the full-level option \texttt{n=None, iters=k+1} in \cite{SciPyCode}. In particular, merely increasing \texttt{iters} with the default numeric \texttt{n} can give intermediate, partially refined meshes.
+
+\begin{thm}[A sharp all-level gap for the quadratic]\label{thm:all}
+For $Q$, no candidate box contains the origin at any complete level. The best possible loss from all boxes at level $k$ equals $4/(13m^2)$. This is also the optimum over the union of all boxes up to that level.
+\end{thm}
+\begin{proof}
+Put $s=(-1)^k t$. In units of $s$, a vertex has both coordinates in $-1+3\mathbb Z$ or both in $1/2+3\mathbb Z$. This follows from $2^k\equiv(-1)^k\bmod 3$. Local boxes have radius $3t/2$ in each coordinate, clipped to the domain. The only possible seeds whose boxes contain zero are $s(-1,-1)$ and $s(1/2,1/2)$. The former loses to the latter, which loses to $s(2,-1)$, along mesh edges. Every other vertex has at least one coordinate of absolute value at least $2t$. Thus $|x|\ge t/2$ or $|y|\ge t/2$ throughout its local box. Apply $13Q=(13y+6x)^2+16x^2$ or $Q=(2x+3y)^2+4y^2$.
+
+Conversely the best sampled vertex has loss at most $5t^2$. A vertex minimizing the sampled values need not be strict in general. Here $s(2,-1)$ attains the sampled minimum strictly. To see this, $Q\le 5$ in scaled coordinates forces $|y|\le\sqrt5/2$, hence $y=-1$ or $1/2$. Substitution leaves only $(2,-1)$ and, for $y=1/2$, the nearest allowed $x$ is $1/2$ or $-5/2$, both giving larger values. This vertex's box attains $4t^2/13$ at $s(1/2,-3/13)$. Thus the ideal per-level error tends to zero. Since the attained values decrease, taking the union over levels gives the same minimum. In particular at $k=0$ the exact box solution has gradient $(16/13,0)$ and is interior to the original domain.
+\end{proof}
+
+\subsection{A strongly convex quartic with a persistent gap}
+Set
+\[
+ q=4x^2+9xy+7y^2,\qquad P=q+(x+5y)^4/512 .
+\]
+Here $8q=31(x+y)^2+(x+5y)^2$, so $P$ is strongly convex with unique minimum zero at the origin and Lipschitz gradient on the box.
+
+\begin{thm}[Persistent error under strict comparisons]\label{thm:quartic}
+The complete levels have no strict candidates except at level 1, where the sole candidate is $(5/4,-1/4)$. Its box is $[1/2,2]\times[-1,1/2]$. Every point there costs at least $31/112$, since $q=7(y+9x/14)^2+31x^2/28$. A cumulative search retaining its local incumbent on empty levels keeps this lower bound forever. Meanwhile the samples $s(2,-1)$ and $s(1/2,1/2)$, with $s=(-1)^k t$, are neighbors tied at $5t^2+81t^4/512\to0$.
+\end{thm}
+\begin{proof}
+At levels 0 and 1 direct substitution suffices. To make the finite check explicit, the table gives $512P$ at level 0 and $131072P$ at level 1. Each array starts at the upper left of the square. Blanks are unsampled locations. Each cell center has the four diagonal neighbors. Cell corners also have horizontal and vertical neighbors one cell away.
+\[
+\begin{array}{rrr}
+13729&&61696\\
+&2641&\\
+11536&&2641
+\end{array}
+\qquad
+\begin{array}{rrrrr}
+3514624&&8092432&&15794176\\
+&1429504&&4906000&\\
+165136&&676096&&3611152\\
+&165136&&507904&\\
+2953216&&563728&&676096
+\end{array}
+\]
+For $k\ge2$, write $U=(x+y)/t$ and $W=(x+5y)/t$. Then $U$ is an integer congruent to $-2^{k+1}$ modulo 3, hence nonzero. Also $W\in3\mathbb Z$ and $W-3U=2(y-x)/t\in6\mathbb Z$. The scaled objective is
+\[
+ P/t^2=(31U^2+W^2)/8+t^2 W^4/512 .
+\]
+Every feasible diagonal step $(\pm3t/2,\pm3t/2)$ is a mesh edge. If $W\ne0$, the step with opposite coordinate signs changing $W$ by $-6\operatorname{sign}(W)$ keeps $U$ fixed and cannot increase $|W|$. This rules out a strict candidate whenever that step is feasible.
+
+If $W=0$, then $U$ is even and $|U|\ge2$. The relation $x=-5y$ ensures that a same-sign step opposite to $\operatorname{sign}(U)$ is feasible since $-2/5\le y\le1/5$ and the step size is at most $3/8$. Indeed $x$ has the sign of $U$, and moving $x$ toward zero by at most $3/8$ keeps it inside the box. Its change in $P/t^2$ is
+\[
+ (31(9-6|U|)+81)/8+6561t^2/512
+ \ \le\ -3/2+6561/8192 <0.
+\]
+Finally, if the first step was blocked for $W>0$, then $x=2$ and $y>-2/5$. For $W<0$ the blocked case has $x=-1$ and $y<1/5$. Indeed $y=-1$ forces $W<0$ and $y=2$ forces $W>0$. In both blocked cases $U,W$ have the same sign and $|U|\ge 2$. The feasible same-sign step toward smaller $|U|$ changes $W$ by $-9\operatorname{sign}(W)$. The increase of the even $W$ terms is at most their increase from 0 to 9 in absolute argument. The same strictly negative bound applies.
+This proof applies to every integer $m\ge4$ indivisible by three, using $-2m$ for the residue of $U$. The two displayed tied vertices for the dyadic case follow by direct substitution.
+\end{proof}
+
+\subsection{How the local result persists}
+In \cite{SciPyCode}, \code{minimizers} uses the strict vertex tests. On an empty pool, \code{find\_minima} calls \code{find\_lowest\_vertex}, which compares the sampled vertices and cached local results in a separate record. Once a local result exists, the public return path uses the local results. In \code{shgo(P, [(-1,2)]*2, n=None, iters=k+1)} for $k\ge1$, the second mesh supplies a seed and later complete levels supply none. Provided the local solve returns inside its box and is retained, the theorem applies. This concerns the return rule in the tested code and exact mesh comparisons. Exact ties are essential here. The tie orientation in \cite{ESF} is distinct, and this argument gives no guarantee of identical behavior in floating point at arbitrarily large depth.
+
+\begin{prop}[Fresh searches]\label{prop:fresh}
+The polynomial $H=q(81-q)$ has its unique global minimum zero at the origin, yet at every complete level the sole strict candidate is $(2,2)$ and its box has minimum value 80.
+\end{prop}
+\begin{proof}
+The range of $q$ lies in $[0,80]$ by convexity and checking the corners. For $q\le81/2$ the proof of Theorem~\ref{thm:quartic} without the quartic term supplies a weakly lower neighbor for $q$ and hence for $H$ when $m\ge4$. At $m=1,2$ the same conclusion follows by substitution. In detail, at $m=1$ the bottom-right corner and center tie for best $q$. At $m=2$ the two lowest $q$ samples are $(-1,1/2)$ and $(-1/4,-1/4)$, tied neighbors. The other centers descend to a corner, and each remaining grid vertex descends along an edge or spoke. Above $81/2$ both coordinates are positive, since for either coordinate nonpositive $q\le28$ by checking subrectangle corners. Except at $(2,2)$ there is a neighbor increasing $q$ (the upper-right corner from a center, or a positive axial step from a grid point), decreasing $H$. The unique maximum of $q$ at $(2,2)$ gives a strict candidate as its neighbors lie in $[1/2,2]^2$, where $5\le q\le80$ and $H\ge80$ with equality only at $(2,2)$.
+\end{proof}

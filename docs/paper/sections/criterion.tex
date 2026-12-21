@@ -1,0 +1,64 @@
+\section{A criterion for loss proportional to dimension}\label{sec:general}
+The preceding example allows arbitrarily small coupling. Its total error can grow even as the error per coordinate vanishes. We characterize the latter behavior without any block assumption. Uniform upper and lower spectral bounds fix the units of the objective.
+
+\begin{thm}[Arbitrary matrices]\label{thm:criterion}
+Suppose $\lambda I\preceq A_d\preceq\Lambda I$ with fixed $0<\lambda\le\Lambda<\infty$. Let $D=\diag(A_d)$, $B=A_d-D$, and $\epsilon_d=\norm{B}_F^2/d$. Then
+\[
+ L_{A_d}/d\xrightarrow{\PP}0
+ \quad\Longleftrightarrow\quad
+ \E L_{A_d}/d\longrightarrow0
+ \quad\Longleftrightarrow\quad
+ \epsilon_d\longrightarrow0 .
+\]
+If $\epsilon_d\ge\eta>0$, there are constants $c,C>0$ depending only on $\lambda,\Lambda,\eta$ such that $\PP(L_{A_d}\ge cd)\ge1-Ce^{-cd}$. If $\epsilon_d\to0$, for every fixed tolerance $\delta>0$ we have $\PP(L_{A_d}>\delta d)\le C_\delta e^{-c_\delta d}$ for all sufficiently large $d$.
+\end{thm}
+
+\begin{proof}
+Suppress $d$ on $A$ and $L$. We use concentration of an $M$-Lipschitz function of independent uniform coordinates on a unit cube, with tails about its mean bounded by $2\exp(-c t^2/M^2)$ at distance $t$. This follows from Gaussian concentration \cite{BLM} by mapping independent standard normals coordinatewise through $\Phi$, a Lipschitz map with dimension-free constant. We use Euclidean norms and write $a_i=A_{ii}$.
+
+\smallskip
+\noindent\emph{Lower bound.}
+Let $r=Z-\operatorname{round}(Z)$ as before. With $h=Br$, the gain from flipping bit $i$ at the rounded corner is
+\[
+ g_i=2\sgn(r_i)(Ar)_i-a_i .
+\]
+Since $\norm{B}_{\op}\le 2\Lambda$, the hypothesis $\epsilon_d\ge\eta$ forces at least a constant fraction of the rows to have squared norm at least $\eta/2$. For each such row $h_i$ is independent of $r_i$, symmetric, has variance at least $\eta/24$ and has fourth moment at most three times its variance squared by independence and expansion. Thus $\PP(h_i\ge 2\tau)$ is bounded below for some fixed $\tau>0$, by applying the second-moment inequality to $h_i^2$. Choose $s>0$ so small that $2\Lambda s<\tau$. On $r_i\in(1/2-s,1/2)$ and $h_i>\tau$ one has $g_i>\tau$.
+
+To obtain many such bits simultaneously, choose a piecewise linear tent function $\phi$ supported on $[1/2-s,1/2]$ of height one, and a ramp $\psi$ zero below $\tau$ and one above $2\tau$, linear in between. The sum $\sum_i\phi(r_i)\psi(h_i)$ has expectation at least a constant times $d$ by independence within each row. It is $O(\sqrt d)$-Lipschitz by Cauchy--Schwarz and the operator norm bound. Except with exponentially small probability there is a set $I$ of at least $\gamma d$ bits of gain above $\tau$, for a constant $\gamma>0$.
+
+Independently flip each bit of $I$ with probability $\theta$. Conditional on $r$, the expected gain is at least $\theta\tau |I|-\theta^2\norm{B}_{\op}|I|$ by expanding the quadratic and using the zero diagonal of $B$. A sufficiently small fixed $\theta$ yields an actual corner beating rounding by a constant times $d$. The center and rounded losses have identical distributions and each concentrates to within any fixed multiple of $d$ about its mean with exponentially small exceptional probability. Indeed each is a quadratic on a uniform centered cube with Lipschitz constant at most $\Lambda\sqrt d$. Thus the best corner beats the center with the same probability bound.
+
+Write any candidate corner as $\operatorname{round}(Z)+w$, where each nonzero $w_i$ equals $\sgn(r_i)$. Denote its support size by $k$. At unflipped bits of $I$ the absence of an improving flip implies $2|(Aw)_i|\ge\tau$. Hence
+\[
+ (|I|-k)\tau^2/4\le\norm{Aw}^2\le\Lambda^2 k .
+\]
+This forces $k\ge\gamma' d$ uniformly over candidates. By Hoeffding's inequality, except with exponentially small probability fewer than $\gamma' d/2$ coordinates have $1/2-|r_i|$ below a sufficiently small positive constant. The remaining flipped coordinates require a displacement at least that constant throughout their boxes. The lower spectral bound proves the asserted loss.
+
+\smallskip
+\noindent\emph{Upper bound.}
+Suppose $\epsilon_d\to0$. If the center survives then $L=0$. Otherwise use the globally best corner and write its change from rounding as $w$. Put $t=D^{1/2}w$ and
+\[
+ J=\sum_i a_i(1-2|r_i|)|w_i| .
+\]
+Comparison with rounding gives
+\begin{equation}\label{eq:J}
+ J\le 2 w^\top Br-w^\top B w .
+\end{equation}
+We have $\E\norm{Br}^2=\norm{B}_F^2/12=o(d)$, and $\norm{Br}$ is $2\Lambda$-Lipschitz. Thus the first term is at most any fixed positive multiple of $d$ with exponentially high probability for large $d$.
+
+Let $K$ be the positive semidefinite negative part of $D^{-1/2}BD^{-1/2}$, defined by replacing each eigenvalue $\xi$ by $(-\xi)_+$. Then $-w^\top B w\le t^\top K t$, $\norm{K}_F^2=o(d)$ and $\norm{K}_{\op}\le\kappa=1-\lambda/\Lambda<1$. We show that for every fixed $\zeta>0$, simultaneously for all allowed changes $w$, with exponentially high probability,
+\begin{equation}\label{eq:net}
+ t^\top Kt\le \kappa J+\zeta d .
+\end{equation}
+For $\kappa=0$ this is immediate. Otherwise $H=K/\kappa$ has spectrum in $[0,1]$. Set $v=Ht$. Since $H^2\preceq H$, $t^\top Ht\le2v^\top t-\norm{v}^2$.
+
+For a \emph{fixed} $v$ the supremum of $2v^\top t-J$ over all corner changes equals
+\[
+ F(v)=\sum_i\big(2\sqrt{a_i}\,v_i\sgn(r_i)-a_i(1-2|r_i|)\big)_+ .
+\]
+Each summand has mean at most $v_i^2$. Indeed with $q=2|v_i|/\sqrt{a_i}$ the mean is $(a_i/2)\int_0^1(q-u)_+\,du\le a_i q^2/4$. Each range has length at most $2\sqrt\Lambda |v_i|$. Thus on $\norm{v}\le\sqrt{\Lambda d}$, Hoeffding's inequality gives $\PP(F(v)>\norm{v}^2+\zeta d/2)\le e^{-c_\zeta d}$ for each fixed $v$.
+
+The image under $H$ of that ball has a net of radius $s\sqrt d$ with $\exp(o(d))$ points for each fixed $s>0$. Discard eigenvalues below $s/(2\sqrt\Lambda)$, leaving rank $o(d)$ by the Frobenius bound. The projected ball admits a net with at most $(1+4\sqrt\Lambda/s)^{o(d)}$ points by volume comparison. Discarding the tail costs at most $s\sqrt d/2$. As $F(v)-\norm{v}^2$ is $4\sqrt{\Lambda d}$-Lipschitz on the ball, a union bound and sufficiently small $s$ give $F(v)\le\norm{v}^2+\zeta d$ throughout the image. This proves \eqref{eq:net} even for the data-dependent $v$.
+
+Combining \eqref{eq:J} and \eqref{eq:net} and using $\kappa<1$ makes $J/d$ smaller than any fixed tolerance with exponentially high probability. Clip the target to this corner's box. The loss is at most $\Lambda\sum_{w_i\ne0}(1/2-|r_i|)^2\le\Lambda J/(4\lambda)$. This proves the upper bound. The equivalences follow from the lower bound along subsequences and $0\le L/d\le\Lambda$.
+\end{proof}

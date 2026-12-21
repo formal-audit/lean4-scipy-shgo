@@ -1,0 +1,60 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.05in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{lmodern,microtype,amssymb,booktabs,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{navy}{HTML}{173B55}
+\definecolor{sea}{HTML}{006A63}
+\definecolor{rust}{HTML}{AD4123}
+\hypersetup{linkcolor=navy,citecolor=sea,urlcolor=sea,pdftitle={When SHGO misses the only minimum}}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\st}{\operatorname{st}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title[When SHGO misses the only minimum]{When SHGO misses the only minimum\\
+\small Counterexamples, sharp exclusion probabilities and convergence under refinement}
+\date{December 20, 2026}
+\subjclass[2020]{Primary 90C26, 90C56. Secondary 65K10, 52B11, 60F05}
+\keywords{Global optimization, SHGO, simplicial mesh, convex quadratic, least squares, randomized translation, verified computation}
+\begin{document}
+\begin{abstract}
+Imagine looking for the bottom of a smooth bowl. A global optimizer samples a grid and uses those measurements to decide where to look more closely. We show that SciPy's default SHGO search can rule out the bottom in every local search, even when the bowl has just one minimum and is nearly round. In a family of least-squares problems with a uniformly placed solution, the chance of this happening tends to one as the dimension grows, although the condition number tends to one. We give the two transition scales for this probability and a general criterion for loss proportional to dimension.
+
+In two variables a single quadratic disproves the stationary-point and invariance assertions of Endres, Sandrock and Focke (2018). Even two independent squared errors with nearly equal weights disprove both assertions. For the first quadratic the default search excludes the solution on exactly $19/84$ of uniformly placed translations in a square. We obtain a sharp $1/2$ supremum over quadratic shapes for this first search, and a sharp supremum of one for the frequency of exclusion on fine meshes. A separate strongly convex quartic with exact sample ties makes the reported value stay bounded away from the minimum under cumulative full refinements, even while the best sampled value tends to it. We give corrective guarantees, reproducible experiments and Lean~4 certificates for the deterministic core.
+\end{abstract}
+\maketitle
+
+\input{sections/introduction}
+\input{sections/prior-work}
+\input{sections/stars}
+\input{sections/plane}
+\input{sections/blocks}
+\input{sections/criterion}
+\input{sections/refinement}
+\input{sections/safeguards}
+\input{sections/experiments}
+\input{sections/verification}
+\input{sections/conclusion}
+
+\input{references}
+\end{document}
