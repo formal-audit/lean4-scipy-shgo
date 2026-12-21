@@ -1,0 +1,20 @@
+m 1 matrix 4 6 13 misses 1817 / 8192 0.221802 predicted 0.2261904761904762
+m 1 matrix 4 2 4 misses 0 / 8192 0.0 predicted 0.0
+m 1 matrix 100 110 122 misses 3625 / 8192 0.442505 predicted 0.4393939393939394
+m 1 matrix 10000 10100 10202 misses 4050 / 8192 0.494385 predicted 0.492671325956125
+m 2 matrix 4 6 13 misses 2098 / 8192 0.256104 predicted boundary mixture
+m 2 matrix 4 2 4 misses 0 / 8192 0.0 predicted boundary mixture
+m 2 matrix 100 110 122 misses 4814 / 8192 0.587646 predicted boundary mixture
+m 2 matrix 10000 10100 10202 misses 5558 / 8192 0.678467 predicted boundary mixture
+m 4 matrix 4 6 13 misses 2390 / 8192 0.291748 predicted 0.2890625
+m 4 matrix 4 2 4 misses 0 / 8192 0.0 predicted 0.0
+m 4 matrix 100 110 122 misses 6869 / 8192 0.838501 predicted 0.8333333333333334
+m 4 matrix 10000 10100 10202 misses 8041 / 8192 0.981567 predicted 0.9803921568627451
+m 8 matrix 4 6 13 misses 2328 / 8192 0.28418 predicted 0.2890625
+m 8 matrix 4 2 4 misses 0 / 8192 0.0 predicted 0.0
+m 8 matrix 100 110 122 misses 6860 / 8192 0.837402 predicted 0.8333333333333334
+m 8 matrix 10000 10100 10202 misses 8053 / 8192 0.983032 predicted 0.9803921568627451
+m 16 matrix 4 6 13 misses 2422 / 8192 0.295654 predicted 0.2890625
+m 16 matrix 4 2 4 misses 0 / 8192 0.0 predicted 0.0
+m 16 matrix 100 110 122 misses 6821 / 8192 0.832642 predicted 0.8333333333333334
+m 16 matrix 10000 10100 10202 misses 8023 / 8192 0.97937 predicted 0.9803921568627451

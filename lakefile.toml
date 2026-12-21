@@ -1,0 +1,6 @@
+name = "shgo"
+version = "0.1.0"
+defaultTargets = ["Shgo"]
+
+[[lean_lib]]
+name = "Shgo"

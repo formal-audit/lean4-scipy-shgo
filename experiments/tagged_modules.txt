@@ -1,0 +1,14 @@
+SHGO modules from SciPy v1.18.1 on this underlying runtime
+Runtime 1.17.0 2.3.5
+Default Q on [-1,2]^2 True [ 0.5        -0.23076924] 0.3076923076923084
+Q on [-1,1]^2, xl [[ 0.          0.        ]
+ [ 0.5        -0.23076924]
+ [-0.5         0.23076922]]
+vertices 5 P success False returned 5.158203125 best seen 5.158203125 H fresh run 80.0
+vertices 13 P success True returned 0.2796247676158482 best seen 0.2796247676158482 H fresh run 80.0
+vertices 41 P success True returned 0.2796247676158482 best seen 0.2796247676158482 H fresh run 80.0
+vertices 145 P success True returned 0.2796247676158482 best seen 0.07816362380981445 H fresh run 80.0
+vertices 545 P success True returned 0.2796247676158482 best seen 0.019533663988113403 H fresh run 80.0
+vertices 2113 P success True returned 0.2796247676158482 best seen 0.004882963374257088 H fresh run 80.0
+vertices 8321 P success True returned 0.2796247676158482 best seen 0.001220712554641068 H fresh run 80.0
+SciPy checks passed.

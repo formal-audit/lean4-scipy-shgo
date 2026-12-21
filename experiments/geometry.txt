@@ -1,0 +1,7 @@
+(4, 6, 13) first 19/84 interior 37/128 success regions [Fraction(5, 14), Fraction(317, 896)]
+(4, 2, 5) first 1/384 interior 11/2688 success regions [Fraction(335, 672), Fraction(191, 384)]
+(8, 1, 9) first 1/9088 interior 3/22720 success regions [Fraction(22719, 45440), Fraction(4543, 9088)]
+(4, 2, 4) first 0 interior 0 success regions [Fraction(1, 2), Fraction(1, 2)]
+(4, 0, 11) first 0 interior 0 success regions [Fraction(1, 2), Fraction(1, 2)]
+(100, 109, 119) first 513/1090 interior 9/10 success regions [Fraction(1, 20), Fraction(1, 20)]
+First and interior formulas checked on the first 100 tilted matrices.

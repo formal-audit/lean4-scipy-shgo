@@ -1,0 +1,2 @@
+Uncoupled coarse and fine stars checked for n=1,...,100.
+600 rational block cases matched direct box optimization.
