@@ -2,7 +2,9 @@
 
 [![Lean Action CI](https://github.com/vltanh/lean4-scipy-shgo/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/vltanh/lean4-scipy-shgo/actions/workflows/lean.yml?query=branch%3Amain)
 
-The least-squares objective $Q(x,y)=(2x+3y)^2+4y^2$ has a unique minimum at the origin. On $[-1,2]^2$, SciPy's default simplicial search starts at $(2,-1)$ and imposes $x\ge1/2$. Even an exact local solver can do no better than **$4/13$**, attained at $(1/2,-3/13)$.
+The least-squares objective $Q(x,y)=(2x+3y)^2+4y^2$ has a unique minimum of zero at the origin. On $[-1,2]^2$, a default call to `scipy.optimize.shgo` returns `success=True` with a loss close to **$4/13$**.
+
+The gap comes from the bounds SciPy passes to the local solver. SHGO starts its only local search at $(2,-1)$ and restricts it to $x\ge1/2$, leaving the origin outside the search box. The best point in that box is $(1/2,-3/13)$, where $Q=4/13$.
 
 [Manuscript (PDF)](docs/paper/main.pdf) · [LaTeX source](docs/paper/) · [Results and proof map](docs/results.md) · [Experiments](scripts/README.md)
 
@@ -21,7 +23,7 @@ result = shgo(Q, [(-1, 2)] * 2)
 print(result.success, result.x, result.fun)
 ```
 
-[SciPy 1.17.0](scripts/verification.txt) reports success at approximately $(0.5,-0.23076924)$ with loss $0.3076923076923084$. The gradient at the exact box solution is $(16/13,0)$, so decreasing $x$ improves the fit in the original domain.
+In the [SciPy 1.17.0 run](scripts/verification.txt), the returned point was approximately $(0.5,-0.23076924)$. The gradient at the exact box solution is $(16/13,0)$, so a small decrease in $x$ improves the fit within the original bounds.
 
 ## Definitions
 
