@@ -1,6 +1,6 @@
 # Credits
 
-The-Anh Vu-Le maintains [lean4-scipy-shgo](https://github.com/vltanh/lean4-scipy-shgo). The manuscript, Lean development and replication programs are recorded together in [the source commit](https://github.com/vltanh/lean4-scipy-shgo/commit/ead16a489ca99faf3730c12aceba3833e611e0a2).
+The-Anh Vu-Le maintains [lean4-scipy-shgo](https://github.com/formal-audit/lean4-scipy-shgo). The manuscript, Lean development and replication programs are recorded together in [the source commit](https://github.com/formal-audit/lean4-scipy-shgo/commit/ead16a489ca99faf3730c12aceba3833e611e0a2).
 
 ## December 21, 2026
 

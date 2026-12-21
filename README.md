@@ -1,6 +1,6 @@
 # When SHGO misses the only minimum, in Lean 4
 
-[![Lean Action CI](https://github.com/vltanh/lean4-scipy-shgo/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/vltanh/lean4-scipy-shgo/actions/workflows/lean.yml?query=branch%3Amain)
+[![Lean Action CI](https://github.com/formal-audit/lean4-scipy-shgo/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/formal-audit/lean4-scipy-shgo/actions/workflows/lean.yml?query=branch%3Amain)
 
 The least-squares objective $Q(x,y)=(2x+3y)^2+4y^2$ has a unique minimum of zero at the origin. On $[-1,2]^2$, a default call to `scipy.optimize.shgo` returns `success=True` with a loss close to **$4/13$**.
 

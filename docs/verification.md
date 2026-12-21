@@ -46,7 +46,7 @@ The [manual workflow](../.github/workflows/palomar-preflight.yml) calls the [pin
 
 | Setting | Value |
 | --- | --- |
-| Repository | `vltanh/lean4-scipy-shgo` |
+| Repository | `formal-audit/lean4-scipy-shgo` |
 | Project root | `.` |
 | Comparator configuration | [`Palomar/comparator.json`](../Palomar/comparator.json) |
 | Formalization metadata | [`Palomar/formalization.yaml`](../Palomar/formalization.yaml) |
